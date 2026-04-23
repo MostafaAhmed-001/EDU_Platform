@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Boost MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#1e40af;--ph:#2563eb;--acc:#f59e0b;--acc2:#10b981;
+  --bg:#f0f4ff;--surf:#fff;--surf2:#e8eeff;--surf3:#f8faff;
+  --txt:#0f172a;--txt2:#64748b;--bdr:#c7d7ff;
+  --sh:0 2px 20px rgba(30,64,175,.10);
+  --r:16px;--rs:10px;--font:'Cairo',sans-serif;
+  --green:#16a34a;--red:#dc2626;--amber:#d97706;
+}
+body.dark{
+  --bg:#0d1117;--surf:#161b22;--surf2:#21262d;--surf3:#161b22;
+  --txt:#e6edf3;--txt2:#8b949e;--bdr:#30363d;
+  --sh:0 2px 20px rgba(0,0,0,.5);
+  --p:#3b82f6;--ph:#60a5fa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;transition:background .3s,color .3s}
+button,input,select,textarea{font-family:var(--font)}
+img{display:block}
+
+/* ── SCREENS ── */
+.screen{display:none}
+.screen.on{display:flex}
+
+/* ════════════════════════════════
+   WELCOME
+════════════════════════════════ */
+#sc-welcome{
+  min-height:100vh;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#0f2b7a 0%,#1e40af 45%,#0c4a6e 100%);
+  padding:40px 20px;text-align:center;position:relative;overflow:hidden;
+}
+#sc-welcome::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(59,130,246,.25) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(16,185,129,.15) 0%,transparent 55%);
+  pointer-events:none;
+}
+.wlc-logo{font-size:3.2rem;font-weight:900;color:#fff;position:relative}
+.wlc-logo span{color:var(--acc)}
+.wlc-tagline{color:rgba(255,255,255,.65);font-size:.95rem;margin:8px 0 36px;position:relative}
+.wlc-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative}
+.wlc-card{
+  width:200px;padding:28px 20px;border-radius:18px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(12px);color:#fff;cursor:pointer;
+  transition:transform .2s,background .2s;text-align:center;
+}
+.wlc-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.18)}
+.wlc-card-icon{font-size:2.4rem;margin-bottom:10px}
+.wlc-card-title{font-size:1.05rem;font-weight:800}
+.wlc-card-sub{font-size:.78rem;opacity:.65;margin-top:4px}
+.wlc-admin-link{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  background:none;border:none;color:rgba(255,255,255,.3);font-family:var(--font);
+  font-size:.75rem;cursor:pointer;text-decoration:underline;
+}
+
+/* ════════════════════════════════
+   AUTH
+════════════════════════════════ */
+.auth-wrap{
+  min-height:100vh;align-items:center;justify-content:center;padding:24px;
+  background:linear-gradient(150deg,#0f2b7a,#1e40af,#0c4a6e);
+}
+.auth-card{
+  background:rgba(255,255,255,.08);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,.18);border-radius:24px;
+  padding:36px 32px;width:100%;max-width:480px;color:#fff;
+  animation:slideUp .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.auth-title{font-size:1.55rem;font-weight:900;margin-bottom:4px}
+.auth-sub{opacity:.6;font-size:.85rem;margin-bottom:22px}
+.role-row{display:flex;background:rgba(255,255,255,.1);border-radius:11px;padding:3px;gap:3px;margin-bottom:18px}
+.role-tab{flex:1;padding:9px;border:none;border-radius:8px;background:transparent;color:rgba(255,255,255,.6);font-family:var(--font);font-size:.85rem;font-weight:700;transition:all .2s;cursor:pointer}
+.role-tab.on{background:#fff;color:#1e40af}
+.fi{margin-bottom:12px}
+.fi label{display:block;font-size:.76rem;font-weight:700;opacity:.65;margin-bottom:4px}
+.fi input,.fi select,.fi textarea{
+  width:100%;padding:11px 13px;border:1.5px solid rgba(255,255,255,.2);
+  border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-family:var(--font);
+  font-size:.88rem;outline:none;transition:border .2s;text-align:right;
+}
+.fi input::placeholder,.fi textarea::placeholder{color:rgba(255,255,255,.35)}
+.fi input:focus,.fi select:focus{border-color:rgba(255,255,255,.5)}
+.fi select option{color:#0f172a;background:#fff}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-box{
+  border:2px dashed rgba(255,255,255,.3);border-radius:11px;padding:18px;
+  text-align:center;cursor:pointer;transition:border .2s;font-size:.85rem;opacity:.75;
+}
+.upload-box:hover{border-color:rgba(255,255,255,.6);opacity:1}
+.upload-box input{display:none}
+.id-preview{max-width:100%;max-height:120px;border-radius:8px;margin-top:10px;display:none}
+.auth-btn{
+  width:100%;padding:13px;border:none;border-radius:11px;
+  background:var(--acc);color:#0d2b6b;font-family:var(--font);
+  font-size:.95rem;font-weight:900;margin-top:4px;cursor:pointer;
+  transition:transform .15s,filter .15s;
+}
+.auth-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.auth-err{color:#fca5a5;font-size:.8rem;margin-top:8px;display:none}
+.auth-link{color:#fff;cursor:pointer;font-weight:700;text-decoration:underline;background:none;border:none;font-family:var(--font);font-size:.83rem;opacity:.65}
+.auth-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:8px}
+.pending-notice{
+  background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);
+  border-radius:11px;padding:16px;text-align:center;margin-top:12px;display:none;
+}
+.pending-notice h3{font-size:1rem;margin-bottom:3px}
+.pending-notice p{font-size:.78rem;opacity:.7;line-height:1.6}
+
+/* ════════════════════════════════
+   APP SHELL
+════════════════════════════════ */
+#sc-app{min-height:100vh;flex-direction:column}
+.app-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--surf);border-bottom:1.5px solid var(--bdr);
+  height:60px;display:flex;align-items:center;padding:0 20px;gap:12px;
+  box-shadow:var(--sh);transition:background .3s,border .3s;
+}
+.hdr-logo{font-size:1.2rem;font-weight:900;color:var(--p);margin-right:auto}
+.hdr-logo span{color:var(--acc)}
+.hdr-btn{border:none;background:var(--surf2);border-radius:9px;padding:7px 11px;color:var(--txt);cursor:pointer;font-size:.95rem;transition:background .15s}
+.hdr-btn:hover{background:var(--bdr)}
+.user-chip{
+  display:flex;align-items:center;gap:8px;padding:6px 13px;
+  background:var(--p);color:#fff;border-radius:22px;
+  font-size:.8rem;font-weight:700;cursor:pointer;border:none;
+}
+.chip-role{font-size:.68rem;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:8px}
+
+.app-body{display:flex;flex:1}
+
+/* SIDEBAR */
+.sidebar{
+  width:230px;background:var(--surf);border-left:1.5px solid var(--bdr);
+  padding:16px 10px;display:flex;flex-direction:column;gap:3px;
+  height:calc(100vh - 60px);position:sticky;top:60px;overflow-y:auto;
+  flex-shrink:0;transition:background .3s,border .3s;
+}
+.sb-sec{font-size:.68rem;font-weight:900;color:var(--txt2);letter-spacing:1.2px;padding:10px 10px 4px;text-transform:uppercase}
+.nav{
+  display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;
+  border:none;background:transparent;color:var(--txt2);font-family:var(--font);
+  font-size:.88rem;font-weight:700;width:100%;text-align:right;cursor:pointer;transition:all .2s;
+}
+.nav:hover{background:var(--surf2);color:var(--txt)}
+.nav.on{background:var(--p);color:#fff}
+.nav .ic{font-size:.95rem;width:18px;text-align:center;flex-shrink:0}
+.sb-bottom{margin-top:auto;padding-top:12px;border-top:1.5px solid var(--bdr)}
+.sb-user-box{background:var(--surf2);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:.82rem}
+.sb-uname{font-weight:800;margin-bottom:2px}
+.sb-uinfo{color:var(--txt2);font-size:.73rem;line-height:1.6}
+.logout-btn{width:100%;padding:8px;border:none;border-radius:9px;background:var(--red);color:#fff;font-family:var(--font);font-weight:800;font-size:.82rem;cursor:pointer}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:.63rem;font-weight:900;margin-right:auto;margin-left:2px}
+
+/* MAIN */
+.main{flex:1;padding:24px;overflow-x:hidden}
+.page{display:none;animation:fadeUp .28s ease}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pg-title{font-size:1.45rem;font-weight:900;margin-bottom:3px}
+.pg-sub{color:var(--txt2);font-size:.85rem;margin-bottom:20px}
+
+/* ════════════════════════════════
+   CARDS & LAYOUT
+════════════════════════════════ */
+.card{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);transition:background .3s,border .3s}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh)}
+.stat-n{font-size:1.8rem;font-weight:900;color:var(--p)}
+.stat-l{font-size:.75rem;color:var(--txt2);font-weight:700;margin-top:2px}
+.ph-row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+
+/* SUBJECT GRID */
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.subj-card{
+  border-radius:var(--r);padding:22px 16px;color:#fff;border:none;
+  text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s;
+  font-family:var(--font);
+}
+.subj-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.sic{font-size:2rem;display:block;margin-bottom:7px}
+.snm{font-size:1rem;font-weight:800}
+.scnt{font-size:.73rem;opacity:.8;margin-top:3px}
+.sc1{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.sc2{background:linear-gradient(135deg,#0369a1,#0891b2)}
+.sc3{background:linear-gradient(135deg,#16a34a,#15803d)}
+.sc4{background:linear-gradient(135deg,#d97706,#b45309)}
+.sc5{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.sc6{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+
+/* SUMMARY LIST */
+.sum-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.sum-item{
+  background:var(--surf);border:1.5px solid var(--bdr);border-radius:13px;
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+  transition:border-color .2s,transform .18s;
+}
+.sum-item:hover{border-color:var(--p);transform:translateX(-2px)}
+.sum-dot{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;background:var(--surf2)}
+.sum-info{flex:1;min-width:0}
+.sum-ttl{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.sum-meta{font-size:.73rem;color:var(--txt2)}
+.sum-acts{display:flex;gap:5px;flex-shrink:0}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border:none;border-radius:9px;font-family:var(--font);font-size:.83rem;font-weight:700;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px}
+.btn-sm{padding:5px 11px;font-size:.76rem;border-radius:7px}
+.btn-p{background:var(--p);color:#fff}
+.btn-p:hover{background:var(--ph)}
+.btn-acc{background:var(--acc);color:#0d2b6b}
+.btn-ghost{background:var(--surf2);color:var(--txt)}
+.btn-ghost:hover{background:var(--bdr)}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-amber{background:var(--amber);color:#fff}
+
+/* FORM */
+.fg{margin-bottom:12px}
+.fl{display:block;font-size:.78rem;font-weight:700;color:var(--txt2);margin-bottom:4px}
+.fi2,.fta,.fsl{
+  width:100%;padding:10px 13px;border:1.5px solid var(--bdr);border-radius:10px;
+  background:var(--surf2);color:var(--txt);font-family:var(--font);font-size:.88rem;
+  outline:none;transition:border .2s;text-align:right;
+}
+.fi2:focus,.fta:focus,.fsl:focus{border-color:var(--p)}
+.fta{height:100px;resize:vertical}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* BADGES */
+.bdg{display:inline-block;padding:2px 9px;border-radius:18px;font-size:.7rem;font-weight:800}
+.bdg-pending{background:#fef3c7;color:#92400e}
+.bdg-approved{background:#d1fae5;color:#065f46}
+.bdg-rejected{background:#fee2e2;color:#991b1b}
+body.dark .bdg-pending{background:#451a03;color:#fcd34d}
+body.dark .bdg-approved{background:#022c22;color:#6ee7b7}
+body.dark .bdg-rejected{background:#450a0a;color:#fca5a5}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(5px);animation:fi .18s;
+}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--surf);border-radius:20px;padding:26px;
+  width:90%;max-width:520px;max-height:88vh;overflow-y:auto;
+  animation:slideUp .28s cubic-bezier(.34,1.56,.64,1);
+}
+.m-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.m-title{font-size:1.1rem;font-weight:800}
+.m-close{width:32px;height:32px;border:none;border-radius:8px;background:var(--surf2);color:var(--txt);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.m-body{font-size:.9rem;line-height:1.85;color:var(--txt2);white-space:pre-wrap}
+.m-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--bdr)}
+.divider{border:none;border-top:1.5px solid var(--bdr);margin:16px 0}
+
+/* FORUM */
+.chat-wrap{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.chat-area{height:360px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surf3)}
+.msg-row{display:flex;gap:9px;align-items:flex-start}
+.msg-row.teacher{flex-direction:row-reverse}
+.msg-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;background:var(--surf2)}
+.msg-body{max-width:74%}
+.msg-name{font-size:.68rem;color:var(--txt2);margin-bottom:3px}
+.msg-row.teacher .msg-name{text-align:right}
+.msg-bubble{padding:9px 13px;border-radius:12px;font-size:.86rem;line-height:1.6}
+.msg-row.student .msg-bubble{background:var(--surf);border:1.5px solid var(--bdr);border-radius:12px 3px 12px 12px}
+.msg-row.teacher .msg-bubble{background:var(--p);color:#fff;border-radius:3px 12px 12px 12px}
+.teacher-tag{display:inline-block;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:5px;font-size:.65rem;font-weight:800;margin-right:3px}
+body.dark .teacher-tag{background:#14532d;color:#86efac}
+.msg-acts{display:flex;gap:3px;margin-top:3px}
+.msg-act{border:none;background:none;color:var(--txt2);font-size:.7rem;cursor:pointer;padding:2px 6px;border-radius:5px;font-family:var(--font)}
+.msg-act:hover{background:var(--surf2)}
+.msg-row.teacher .msg-act{color:rgba(255,255,255,.6)}
+.chat-input-box{display:flex;gap:8px;padding:12px 16px;border-top:1.5px solid var(--bdr);background:var(--surf)}
+.teacher-reply-note{padding:10px 16px;border-top:1.5px solid var(--bdr);font-size:.78rem;color:var(--txt2);text-align:center;background:var(--surf)}
+
+/* ADMIN */
+.admin-wrap{min-height:100vh;flex-direction:column;background:var(--bg)}
+.admin-header{background:var(--p);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+.admin-header h1{font-size:1.1rem;font-weight:900}
+.admin-body{padding:24px;max-width:1050px;margin:0 auto;width:100%}
+.admin-tabs{display:flex;gap:3px;background:var(--surf2);padding:3px;border-radius:11px;margin-bottom:20px;flex-wrap:wrap}
+.atab-btn{flex:1;min-width:130px;padding:8px;border:none;border-radius:8px;background:transparent;color:var(--txt2);font-family:var(--font);font-size:.82rem;font-weight:700;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:4px}
+.atab-btn.on{background:var(--p);color:#fff}
+.atab{display:none}
+.atab.on{display:block}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.tbl th{padding:9px 11px;text-align:right;font-weight:800;color:var(--txt2);border-bottom:2px solid var(--bdr)}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+.tbl tr:hover td{background:var(--surf2)}
+.id-thumb{width:44px;height:33px;border-radius:5px;object-fit:cover;border:1px solid var(--bdr);cursor:pointer}
+
+/* PENDING CARD */
+.pcard{background:var(--surf);border:1.5px solid var(--bdr);border-radius:13px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.pcard-info{flex:1}
+.pcard-name{font-weight:800;font-size:.9rem;margin-bottom:2px}
+.pcard-meta{font-size:.75rem;color:var(--txt2);line-height:1.7}
+.pcard-acts{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+
+/* BACK */
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:none;background:var(--surf2);border-radius:9px;font-family:var(--font);font-weight:700;font-size:.85rem;color:var(--txt);cursor:pointer;margin-bottom:16px}
+
+/* EMPTY */
+.empty{text-align:center;padding:44px 20px;color:var(--txt2)}
+.empty-ic{font-size:2.6rem;margin-bottom:8px}
+
+@media(max-width:680px){
+  .sidebar{display:none}
+  .main{padding:16px}
+  .fi-row,.fg-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     WELCOME
+══════════════════════════════ -->
+<div id="sc-welcome" class="screen on">
+  <div class="wlc-logo">Brain Boost <span>MA</span></div>
+  <div class="wlc-tagline">منصتك التعليمية للثانوية العامة 📚</div>
+  <div class="wlc-cards">
+    <div class="wlc-card" onclick="showScreen('sc-login')">
+      <div class="wlc-card-icon">🔑</div>
+      <div class="wlc-card-title">تسجيل الدخول</div>
+      <div class="wlc-card-sub">لو عندك حساب</div>
+    </div>
+    <div class="wlc-card" onclick="showScreen('sc-register')">
+      <div class="wlc-card-icon">📝</div>
+      <div class="wlc-card-title">إنشاء حساب</div>
+      <div class="wlc-card-sub">للطلاب والمدرسين الجدد</div>
+    </div>
+  </div>
+  <button class="wlc-admin-link" onclick="showScreen('sc-admin-login')">دخول الأدمن</button>
+</div>
+
+<!-- ══════════════════════════════
+     LOGIN
+══════════════════════════════ -->
+<div id="sc-login" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">أهلاً بيك 👋</div>
+    <div class="auth-sub">سجّل دخولك للمتابعة</div>
+    <div class="fi"><label>الاسم الكامل</label><input id="l-name" placeholder="نفس الاسم اللي سجّلت بيه" /></div>
+    <div class="fi"><label>رقم الهاتف</label><input id="l-phone" placeholder="01xxxxxxxxx" type="tel" /></div>
+    <div class="auth-err" id="l-err">❌ بيانات غلط أو الحساب لسه تحت المراجعة</div>
+    <button class="auth-btn" onclick="doLogin()">دخول ←</button>
+    <div class="auth-footer">
+      <button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button>
+      <button class="auth-link" onclick="showScreen('sc-register')">إنشاء حساب جديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     REGISTER
+══════════════════════════════ -->
+<div id="sc-register" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">إنشاء حساب 📝</div>
+    <div class="auth-sub">اختار دورك واملا بياناتك</div>
+    <div class="role-row">
+      <button class="role-tab on" onclick="setRole('student',this)">👨‍🎓 طالب</button>
+      <button class="role-tab" onclick="setRole('teacher',this)">👩‍🏫 مدرس</button>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>الاسم الكامل</label><input id="r-name" placeholder="الاسم الرباعي" /></div>
+      <div class="fi"><label>رقم الهاتف</label><input id="r-phone" placeholder="01xxxxxxxxx" type="tel" /></div>
+    </div>
+
+    <!-- طالب -->
+    <div id="r-stu">
+      <div class="fi-row">
+        <div class="fi"><label>الصف الدراسي</label>
+          <select id="r-grade">
+            <option value="">اختار الصف</option>
+            <option>الأول الثانوي</option>
+            <option>الثاني الثانوي</option>
+            <option>الثالث الثانوي</option>
+          </select>
+        </div>
+        <div class="fi"><label>الشعبة</label>
+          <select id="r-section">
+            <option value="">اختار الشعبة</option>
+            <option>علمي علوم</option>
+            <option>علمي رياضة</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- مدرس -->
+    <div id="r-tch" style="display:none">
+      <div class="fi"><label>المادة التي تدرّسها</label>
+        <select id="r-tsubj">
+          <option value="">اختار المادة</option>
+          <option>الكيمياء</option><option>الفيزياء</option>
+          <option>الأحياء</option><option>الرياضيات</option>
+          <option>اللغة الإنجليزية</option><option>اللغة العربية</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fi">
+      <label>📷 صورة بطاقة الهوية (إجباري للتحقق من السن)</label>
+      <div class="upload-box" onclick="document.getElementById('r-id').click()">
+        <div>اضغط لرفع صورة البطاقة</div>
+        <div style="font-size:.72rem;margin-top:3px;opacity:.6">JPG / PNG — حتى 5MB</div>
+        <input type="file" id="r-id" accept="image/*" onchange="previewId(this)" />
+        <img class="id-preview" id="r-id-prev" />
+      </div>
+    </div>
+
+    <div class="auth-err" id="r-err"></div>
+    <button class="auth-btn" onclick="doRegister()">إرسال الطلب ←</button>
+    <div class="pending-notice" id="reg-ok">
+      <h3>⏳ تم إرسال طلبك!</h3>
+      <p>هيتم مراجعة بياناتك وصورة البطاقة من الأدمن.<br>هتقدر تدخل بعد الموافقة.</p>
+    </div>
+    <div class="auth-footer"><button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ADMIN LOGIN
+══════════════════════════════ -->
+<div id="sc-admin-login" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">🛡️ لوحة التحكم</div>
+    <div class="auth-sub">صاحب الموقع فقط</div>
+    <div class="fi"><label>كلمة مرور الأدمن</label><input id="adm-pass" type="password" placeholder="••••••••" /></div>
+    <div class="auth-err" id="adm-err">❌ كلمة المرور غلط</div>
+    <button class="auth-btn" onclick="doAdminLogin()">دخول ←</button>
+    <div class="auth-footer"><button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     APP
+══════════════════════════════ -->
+<div id="sc-app" class="screen" style="flex-direction:column">
+  <header class="app-header">
+    <div class="hdr-logo">Brain Boost <span>MA</span></div>
+    <button class="hdr-btn" onclick="toggleTheme()">🌙</button>
+    <button class="user-chip" onclick="doLogout()">
+      <span id="hdr-name">—</span>
+      <span class="chip-role" id="hdr-role">—</span>
+      <span>⏻</span>
+    </button>
+  </header>
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <button class="nav on" onclick="showPage('home')"><span class="ic">🏠</span>الرئيسية</button>
+      <button class="nav" onclick="showPage('subjects')"><span class="ic">📚</span>المواد</button>
+      <button class="nav" onclick="showPage('forum')"><span class="ic">💬</span>المنتدى</button>
+      <div class="sb-sec">أخرى</div>
+      <button class="nav" onclick="showPage('contact')"><span class="ic">📩</span>التواصل</button>
+      <div class="sb-bottom">
+        <div class="sb-user-box">
+          <div class="sb-uname" id="sb-name">—</div>
+          <div class="sb-uinfo" id="sb-info">—</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()">⏻ خروج</button>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HOME -->
+      <div class="page on" id="page-home">
+        <div class="ph-row">
+          <div>
+            <div class="pg-title" id="home-hello">أهلاً 👋</div>
+            <div class="pg-sub">إيه اللي هتعمله النهارده؟</div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-n" id="st-sums">0</div><div class="stat-l">تلخيص</div></div>
+          <div class="stat"><div class="stat-n">6</div><div class="stat-l">مادة</div></div>
+          <div class="stat"><div class="stat-n" id="st-msgs">0</div><div class="stat-l">رسالة</div></div>
+        </div>
+        <div class="card">
+          <div style="font-weight:800;font-size:1rem;margin-bottom:14px">🎯 اختار مادة</div>
+          <div class="subj-grid" id="home-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBJECTS -->
+      <div class="page" id="page-subjects">
+        <div id="sv-list">
+          <div class="pg-title">📚 المواد الدراسية</div>
+          <div class="pg-sub">اختار المادة عشان تشوف التلخيصات</div>
+          <div class="subj-grid" id="subj-grid"></div>
+        </div>
+        <div id="sv-detail" style="display:none">
+          <button class="back-btn" onclick="backSubjs()">← رجوع</button>
+          <div class="ph-row">
+            <div>
+              <div class="pg-title" id="sd-title">—</div>
+              <div class="pg-sub" id="sd-sub">—</div>
+            </div>
+            <button class="btn btn-p" id="btn-add-sum" style="display:none" onclick="openAddSum()">+ إضافة تلخيص</button>
+          </div>
+          <div id="sum-list-el"></div>
+        </div>
+      </div>
+
+      <!-- FORUM -->
+      <div class="page" id="page-forum">
+        <div class="pg-title">💬 المنتدى العام</div>
+        <div class="pg-sub">الطلاب يسألوا والمدرسين يردوا</div>
+        <div class="chat-wrap">
+          <div class="chat-area" id="chat-area"></div>
+          <div id="chat-input-area">
+            <div class="chat-input-box">
+              <input class="fi2" id="chat-inp" placeholder="اكتب رسالتك..." style="flex:1" onkeypress="if(event.key==='Enter')sendMsg()" />
+              <button class="btn btn-p" onclick="sendMsg()">إرسال →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="page" id="page-contact">
+        <div class="pg-title">📩 تواصل معنا</div>
+        <div class="pg-sub">أي استفسار إحنا هنا</div>
+        <div class="card" style="max-width:460px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;background:var(--surf2);padding:13px;border-radius:11px">
+              <div style="width:40px;height:40px;border-radius:9px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem">👨‍💻</div>
+              <div><div style="font-weight:800;font-size:.9rem">المطوّر</div><div style="color:var(--txt2);font-size:.82rem">Mostafa Ahmed</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;background:var(--surf2);padding:13px;border-radius:11px">
+              <div style="width:40px;height:40px;border-radius:9px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem">✉️</div>
+              <div><div style="font-weight:800;font-size:.9rem">البريد</div><div style="color:var(--txt2);font-size:.82rem">mostafaahmedaa2008@gmail.com</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ADMIN PANEL
+══════════════════════════════ -->
+<div id="sc-admin" class="screen admin-wrap">
+  <div class="admin-header">
+    <h1>🛡️ لوحة تحكم Brain Boost MA</h1>
+    <div style="margin-right:auto;display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="toggleTheme()">🌙</button>
+      <button class="btn btn-ghost" onclick="showScreen('sc-welcome')">خروج ⏻</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-tabs">
+      <button class="atab-btn on" onclick="openAdminTab('pending-reg',this)">⏳ طلبات التسجيل <span class="nb" id="nb-reg">0</span></button>
+      <button class="atab-btn" onclick="openAdminTab('all-users',this)">👥 المستخدمين</button>
+      <button class="atab-btn" onclick="openAdminTab('pending-sums',this)">📄 تلخيصات <span class="nb" id="nb-sums">0</span></button>
+      <button class="atab-btn" onclick="openAdminTab('forum-adm',this)">💬 المنتدى</button>
+    </div>
+    <div id="atab-pending-reg" class="atab on"><div id="reg-list"></div></div>
+    <div id="atab-all-users" class="atab"><div id="all-list"></div></div>
+    <div id="atab-pending-sums" class="atab"><div id="psums-list"></div></div>
+    <div id="atab-forum-adm" class="atab"><div id="fadm-list"></div></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- View ID -->
+<div class="overlay" id="m-id" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal" style="text-align:center;max-width:420px">
+    <div class="m-head"><div class="m-title">صورة البطاقة</div><button class="m-close" onclick="cm('m-id')">✕</button></div>
+    <img id="m-id-img" style="max-width:100%;border-radius:10px" />
+  </div>
+</div>
+
+<!-- View Summary -->
+<div class="overlay" id="m-sum" style="display:none" onclick="if(event.target===this)cm('m-sum')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title" id="msm-title">—</div><button class="m-close" onclick="cm('m-sum')">✕</button></div>
+    <div class="m-body" id="msm-body">—</div>
+    <div class="m-foot" id="msm-foot"></div>
+  </div>
+</div>
+
+<!-- Add Summary -->
+<div class="overlay" id="m-addsum" style="display:none" onclick="if(event.target===this)cm('m-addsum')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title">➕ إضافة تلخيص</div><button class="m-close" onclick="cm('m-addsum')">✕</button></div>
+    <div class="fg"><label class="fl">العنوان</label><input class="fi2" id="asm-t" placeholder="عنوان التلخيص" /></div>
+    <div class="fg"><label class="fl">المحتوى</label><textarea class="fta" id="asm-c" placeholder="اكتب التلخيص هنا..." style="height:130px"></textarea></div>
+    <div class="m-foot">
+      <button class="btn btn-ghost" onclick="cm('m-addsum')">إلغاء</button>
+      <button class="btn btn-p" onclick="submitSum()">💾 إرسال للمراجعة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Msg -->
+<div class="overlay" id="m-editmsg" style="display:none" onclick="if(event.target===this)cm('m-editmsg')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title">✏️ تعديل الرسالة</div><button class="m-close" onclick="cm('m-editmsg')">✕</button></div>
+    <div class="fg"><textarea class="fta" id="edit-msg-txt"></textarea></div>
+    <div class="m-foot">
+      <button class="btn btn-ghost" onclick="cm('m-editmsg')">إلغاء</button>
+      <button class="btn btn-p" onclick="saveEditMsg()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════
+// CONFIG
+// ═══════════════════════
+const ADMIN_PASS = 'admin2024';
+
+const SUBJECTS = [
+  {id:'chem', name:'الكيمياء',          icon:'🧪', cls:'sc1',
+   sections:{علمي_علوم:true, علمي_رياضة:false}},
+  {id:'phy',  name:'الفيزياء',          icon:'⚡', cls:'sc2',
+   sections:{علمي_علوم:true, علمي_رياضة:true}},
+  {id:'bio',  name:'الأحياء',           icon:'🧬', cls:'sc3',
+   sections:{علمي_علوم:true, علمي_رياضة:false}},
+  {id:'math', name:'الرياضيات',         icon:'📐', cls:'sc6',
+   sections:{علمي_علوم:false, علمي_رياضة:true}},
+  {id:'eng',  name:'اللغة الإنجليزية', icon:'📘', cls:'sc4',
+   sections:{علمي_علوم:true, علمي_رياضة:true}},
+  {id:'arab', name:'اللغة العربية',    icon:'📖', cls:'sc5',
+   sections:{علمي_علوم:true, علمي_رياضة:true}},
+];
+
+// ═══════════════════════
+// STATE
+// ═══════════════════════
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
+function sv(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+let users    = ld('bb4_users',[]);
+let summaries= ld('bb4_sums', buildDefaultSums());
+let messages = ld('bb4_msgs',[]);
+
+let session = {user:null};
+let curSubj = null;
+let regRole = 'student';
+let editMsgIdx = null;
+
+function buildDefaultSums(){
+  return {
+    chem:[
+      {title:'⚗️ الروابط الكيميائية', content:'الرابطة الأيونية: انتقال إلكترون من فلز → لافلز.\nالرابطة التساهمية: اشتراك إلكترونات بين لافلزين.\nالرابطة الفلزية: تفسر الموصلية والطواعية والبريق.', date:'2024-01-10', author:'Brain Boost MA', status:'approved', subjId:'chem'},
+      {title:'🔬 التفاعلات الكيميائية', content:'قانون حفظ الكتلة: Σ كتل المتفاعلات = Σ كتل النواتج.\nأنواع التفاعلات:\n• تحلل: AB → A + B\n• توحد: A + B → AB\n• إحلال: A + BC → AC + B\n• تبادل: AB + CD → AD + CB', date:'2024-01-15', author:'Brain Boost MA', status:'approved', subjId:'chem'},
+    ],
+    phy:[
+      {title:'🌊 الموجات والصوت', content:'طولية (صوت): اتجاه الاهتزاز = اتجاه الانتشار.\nمستعرضة (ضوء): اتجاه الاهتزاز ⊥ اتجاه الانتشار.\nالترددات المسموعة: 20 – 20,000 Hz.', date:'2024-01-08', author:'Brain Boost MA', status:'approved', subjId:'phy'},
+      {title:'⚡ قانون أوم والكهرباء', content:'V = I × R\nتسلسل: R_total = R1 + R2\nتوازي: 1/R = 1/R1 + 1/R2\nالطاقة: E = V × I × t', date:'2024-01-20', author:'Brain Boost MA', status:'approved', subjId:'phy'},
+    ],
+    bio:[
+      {title:'🌿 الخلية', content:'حيوانية: مريكزات ✓ | جدار خلوي ✗ | فجوات صغيرة\nنباتية: جدار سيليلوز ✓ | بلاستيدات ✓ | فجوة مركزية ✓', date:'2024-01-12', author:'Brain Boost MA', status:'approved', subjId:'bio'},
+      {title:'🧬 الوراثة', content:'القانون الأول لمندل: قانون الفصل.\nالقانون الثاني: التوزيع المستقل.\nنسبة الفينوتيب في التهجين الأحادي: 3 : 1', date:'2024-01-18', author:'Brain Boost MA', status:'approved', subjId:'bio'},
+    ],
+    math:[
+      {title:'📐 المثلثات', content:'sin²θ + cos²θ = 1\ntanθ = sinθ / cosθ\n1 + tan²θ = sec²θ\nقانون الجيب: a/sinA = b/sinB = c/sinC\nقانون التمام: a² = b² + c² − 2bc·cosA', date:'2024-01-16', author:'Brain Boost MA', status:'approved', subjId:'math'},
+    ],
+    eng:[
+      {title:'📝 Present Tenses', content:'Simple: He works every day.\nContinuous: He is working now.\nPerfect: He has worked here for years.\nPerfect Continuous: He has been working since morning.', date:'2024-01-11', author:'Brain Boost MA', status:'approved', subjId:'eng'},
+    ],
+    arab:[
+      {title:'📖 التشبيه', content:'أركانه: مشبَّه | مشبَّه به | أداة التشبيه | وجه الشبه.\nبليغ: بدون أداة ووجه شبه.\nأنواع: مرسل | مؤكد | مجمل | بليغ.', date:'2024-01-14', author:'Brain Boost MA', status:'approved', subjId:'arab'},
+    ],
+  };
+}
+
+// ═══════════════════════
+// SCREEN HELPERS
+// ═══════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function om(id){document.getElementById(id).style.display='flex'}
+function cm(id){document.getElementById(id).style.display='none'}
+
+function toggleTheme(){document.body.classList.toggle('dark')}
+
+// ═══════════════════════
+// REGISTER
+// ═══════════════════════
+function setRole(role,btn){
+  regRole=role;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('r-stu').style.display=role==='student'?'block':'none';
+  document.getElementById('r-tch').style.display=role==='teacher'?'block':'none';
+}
+
+function previewId(inp){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{const img=document.getElementById('r-id-prev');img.src=e.target.result;img.style.display='block'};
+  r.readAsDataURL(inp.files[0]);
+}
+
+function doRegister(){
+  const name  = document.getElementById('r-name').value.trim();
+  const phone = document.getElementById('r-phone').value.trim();
+  const grade = document.getElementById('r-grade')?.value||'';
+  const section=document.getElementById('r-section')?.value||'';
+  const tsubj = document.getElementById('r-tsubj')?.value||'';
+  const idFile= document.getElementById('r-id').files[0];
+  const err   = document.getElementById('r-err');
+  err.style.display='none';
+
+  if(!name){err.textContent='❗ اكتب الاسم';err.style.display='block';return}
+  if(!phone||phone.length<10){err.textContent='❗ رقم الهاتف غلط';err.style.display='block';return}
+  if(regRole==='student'&&(!grade||!section)){err.textContent='❗ اختار الصف والشعبة';err.style.display='block';return}
+  if(regRole==='teacher'&&!tsubj){err.textContent='❗ اختار المادة';err.style.display='block';return}
+  if(!idFile){err.textContent='❗ ارفع صورة البطاقة';err.style.display='block';return}
+  if(users.find(u=>u.name===name&&u.phone===phone)){err.textContent='❗ الحساب ده موجود بالفعل';err.style.display='block';return}
+
+  const reader=new FileReader();
+  reader.onload=e=>{
+    users.push({
+      id:Date.now(), name, phone, role:regRole, status:'pending',
+      grade: regRole==='student'?grade:'—',
+      section: regRole==='student'?section:'—',
+      tsubj: regRole==='teacher'?tsubj:'—',
+      idImg: e.target.result,
+      joinDate: new Date().toLocaleDateString('ar-EG'),
+    });
+    sv('bb4_users',users);
+    document.getElementById('reg-ok').style.display='block';
+  };
+  reader.readAsDataURL(idFile);
+}
+
+// ═══════════════════════
+// LOGIN
+// ═══════════════════════
+function doLogin(){
+  const name  = document.getElementById('l-name').value.trim();
+  const phone = document.getElementById('l-phone').value.trim();
+  const err   = document.getElementById('l-err');
+  const user  = users.find(u=>u.name===name && u.phone===phone);
+  if(!user||user.status!=='approved'){err.style.display='block';return}
+  err.style.display='none';
+  session.user=user;
+  launchApp();
+  showScreen('sc-app');
+}
+
+function doLogout(){
+  if(!confirm('هتخرج؟'))return;
+  session.user=null;
+  showScreen('sc-welcome');
+}
+
+// ═══════════════════════
+// APP INIT
+// ═══════════════════════
+function launchApp(){
+  const u=session.user;
+  document.getElementById('hdr-name').textContent=u.name;
+  document.getElementById('hdr-role').textContent=u.role==='teacher'?'مدرس':'طالب';
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-info').textContent=u.role==='teacher'
+    ?`👩‍🏫 مدرس — ${u.tsubj}`
+    :`👨‍🎓 ${u.grade} — ${u.section}`;
+  document.getElementById('home-hello').textContent=`أهلاً ${u.name} 👋`;
+  document.getElementById('btn-add-sum').style.display=u.role==='teacher'?'inline-flex':'none';
+
+  buildSubjGrids();
+  updateStats();
+  renderChat();
+  showPage('home');
+}
+
+// ═══════════════════════
+// SUBJECTS
+// ═══════════════════════
+function getVisibleSubjects(){
+  const u=session.user;
+  if(!u)return SUBJECTS;
+  if(u.role==='teacher')return SUBJECTS;
+  // filter by section
+  const key = u.section.replace(/ /g,'_');
+  return SUBJECTS.filter(s=>s.sections[key]!==false);
+}
+
+function subjCardHTML(s){
+  const cnt=(summaries[s.id]||[]).filter(x=>x.status==='approved').length;
+  return `<button class="subj-card ${s.cls}" onclick="openSubj('${s.id}')">
+    <span class="sic">${s.icon}</span>
+    <div class="snm">${s.name}</div>
+    <div class="scnt">${cnt} تلخيص</div>
+  </button>`;
+}
+
+function buildSubjGrids(){
+  const vis=getVisibleSubjects();
+  const html=vis.map(subjCardHTML).join('');
+  document.getElementById('home-grid').innerHTML=html;
+  document.getElementById('subj-grid').innerHTML=html;
+}
+
+function openSubj(id){
+  curSubj=id;
+  const s=SUBJECTS.find(x=>x.id===id);
+  document.getElementById('sd-title').textContent=s.icon+' '+s.name;
+  document.getElementById('sv-list').style.display='none';
+  document.getElementById('sv-detail').style.display='block';
+  renderSumList();
+  showPage('subjects');
+}
+
+function backSubjs(){
+  document.getElementById('sv-list').style.display='block';
+  document.getElementById('sv-detail').style.display='none';
+  curSubj=null;
+}
+
+// ═══════════════════════
+// SUMMARIES
+// ═══════════════════════
+function renderSumList(){
+  const list=(summaries[curSubj]||[]).filter(x=>x.status==='approved');
+  const s=SUBJECTS.find(x=>x.id===curSubj);
+  document.getElementById('sd-sub').textContent=`${list.length} تلخيص متاح`;
+  const el=document.getElementById('sum-list-el');
+  if(!list.length){
+    el.innerHTML=`<div class="empty"><div class="empty-ic">📭</div><div>مفيش تلخيصات لسه</div></div>`;
+    return;
+  }
+  el.innerHTML=`<div class="sum-list">${list.map((x,i)=>`
+    <div class="sum-item">
+      <div class="sum-dot">${s.icon}</div>
+      <div class="sum-info">
+        <div class="sum-ttl">${x.title}</div>
+        <div class="sum-meta">📅 ${x.date} • ✍️ ${x.author}</div>
+      </div>
+      <div class="sum-acts">
+        <button class="btn btn-sm btn-ghost" onclick="viewSum('${curSubj}',${i})">عرض</button>
+        ${session.user.role==='teacher'?`<button class="btn btn-sm btn-red" onclick="deleteSum('${curSubj}',${i})">🗑️</button>`:''}
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function viewSum(subj,idx){
+  const list=(summaries[subj]||[]).filter(x=>x.status==='approved');
+  const s=list[idx];
+  document.getElementById('msm-title').textContent=s.title;
+  document.getElementById('msm-body').textContent=s.content;
+  const foot=document.getElementById('msm-foot');
+  foot.innerHTML=session.user.role==='teacher'
+    ?`<button class="btn btn-red" onclick="deleteSum('${subj}',${idx});cm('m-sum')">🗑️ حذف</button>
+      <button class="btn btn-ghost" onclick="cm('m-sum')">إغلاق</button>`
+    :`<button class="btn btn-ghost" onclick="cm('m-sum')">إغلاق</button>`;
+  om('m-sum');
+}
+
+function deleteSum(subj,idx){
+  if(!confirm('هتحذف التلخيص ده؟'))return;
+  const list=(summaries[subj]||[]).filter(x=>x.status==='approved');
+  const target=list[idx];
+  summaries[subj]=summaries[subj].filter(x=>x!==target);
+  sv('bb4_sums',summaries);
+  renderSumList();
+  updateStats();
+  buildSubjGrids();
+}
+
+function openAddSum(){
+  document.getElementById('asm-t').value='';
+  document.getElementById('asm-c').value='';
+  om('m-addsum');
+}
+
+function submitSum(){
+  const t=document.getElementById('asm-t').value.trim();
+  const c=document.getElementById('asm-c').value.trim();
+  if(!t||!c){alert('اكتب العنوان والمحتوى');return}
+  if(!summaries[curSubj])summaries[curSubj]=[];
+  summaries[curSubj].push({
+    title:t, content:c,
+    date:new Date().toLocaleDateString('ar-EG'),
+    author:session.user.name,
+    status:'pending', subjId:curSubj,
+  });
+  sv('bb4_sums',summaries);
+  cm('m-addsum');
+  alert('✅ التلخيص اتبعت للمراجعة. هيظهر بعد قبول الأدمن.');
+}
+
+// ═══════════════════════
+// FORUM
+// ═══════════════════════
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function renderChat(){
+  const area=document.getElementById('chat-area');
+  if(!messages.length){
+    area.innerHTML=`<div style="text-align:center;color:var(--txt2);padding:30px;font-size:.85rem">ابدأ بأول سؤال ✨</div>`;
+    return;
+  }
+  area.innerHTML=messages.map((m,i)=>{
+    const isMe=session.user&&m.userId===session.user.id;
+    const isTch=m.role==='teacher';
+    return `<div class="msg-row ${isTch?'teacher':'student'}">
+      <div class="msg-av">${isTch?'👩‍🏫':'👨‍🎓'}</div>
+      <div class="msg-body">
+        <div class="msg-name">
+          ${m.name} ${isTch?'<span class="teacher-tag">مدرس</span>':''} · ${m.time}
+          ${m.edited?'<span style="font-size:.65rem;opacity:.55"> (معدّل)</span>':''}
+        </div>
+        <div class="msg-bubble">${esc(m.text)}</div>
+        ${isMe?`<div class="msg-acts">
+          <button class="msg-act" onclick="startEdit(${i})">✏️ تعديل</button>
+          <button class="msg-act" onclick="delMsg(${i})">🗑️ حذف</button>
+        </div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  area.scrollTop=area.scrollHeight;
+}
+
+function sendMsg(){
+  const u=session.user;
+  if(!u)return;
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text)return;
+  messages.push({
+    id:Date.now(), userId:u.id, name:u.name, role:u.role,
+    text, time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),
+  });
+  inp.value='';
+  sv('bb4_msgs',messages);
+  renderChat();
+  updateStats();
+}
+
+function startEdit(i){
+  editMsgIdx=i;
+  document.getElementById('edit-msg-txt').value=messages[i].text;
+  om('m-editmsg');
+}
+
+function saveEditMsg(){
+  const t=document.getElementById('edit-msg-txt').value.trim();
+  if(!t)return;
+  messages[editMsgIdx].text=t;
+  messages[editMsgIdx].edited=true;
+  sv('bb4_msgs',messages);
+  cm('m-editmsg');
+  renderChat();
+}
+
+function delMsg(i){
+  if(!confirm('هتحذف الرسالة؟'))return;
+  messages.splice(i,1);
+  sv('bb4_msgs',messages);
+  renderChat();
+  updateStats();
+}
+
+// ═══════════════════════
+// STATS
+// ═══════════════════════
+function updateStats(){
+  let t=0;
+  SUBJECTS.forEach(s=>{t+=(summaries[s.id]||[]).filter(x=>x.status==='approved').length});
+  document.getElementById('st-sums').textContent=t;
+  document.getElementById('st-msgs').textContent=messages.length;
+}
+
+// ═══════════════════════
+// NAVIGATION
+// ═══════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  const labels={home:'الرئيسية',subjects:'المواد',forum:'المنتدى',contact:'التواصل'};
+  document.querySelectorAll('.nav').forEach(n=>{
+    if(n.textContent.includes(labels[id]))n.classList.add('on');
+  });
+}
+
+// ═══════════════════════
+// ADMIN LOGIN
+// ═══════════════════════
+function doAdminLogin(){
+  const p=document.getElementById('adm-pass').value;
+  const e=document.getElementById('adm-err');
+  if(p!==ADMIN_PASS){e.style.display='block';return}
+  e.style.display='none';
+  showScreen('sc-admin');
+  renderRegList();
+  renderAllUsers();
+  renderPendingSums();
+  renderForumAdm();
+}
+
+// ═══════════════════════
+// ADMIN TABS
+// ═══════════════════════
+function openAdminTab(id,btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('atab-'+id).classList.add('on');
+  document.querySelectorAll('.atab-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ── Pending registrations ──
+function renderRegList(){
+  const pending=users.filter(u=>u.status==='pending');
+  document.getElementById('nb-reg').textContent=pending.length;
+  const el=document.getElementById('reg-list');
+  if(!pending.length){el.innerHTML=`<div class="empty"><div class="empty-ic">✅</div><div>مفيش طلبات معلقة</div></div>`;return}
+  el.innerHTML=pending.map(u=>`
+    <div class="pcard">
+      <img class="id-thumb" src="${u.idImg}" onclick="viewID(${u.id})" title="كبّر" />
+      <div class="pcard-info">
+        <div class="pcard-name">${u.name} <span class="bdg bdg-pending">⏳ معلق</span></div>
+        <div class="pcard-meta">
+          ${u.role==='teacher'?'👩‍🏫 مدرس':'👨‍🎓 طالب'} |
+          📱 ${u.phone} |
+          ${u.role==='student'?`${u.grade} — ${u.section}`:`مادة: ${u.tsubj}`} |
+          📅 ${u.joinDate}
+        </div>
+      </div>
+      <div class="pcard-acts">
+        <button class="btn btn-sm btn-green" onclick="approveUser(${u.id})">✅ قبول</button>
+        <button class="btn btn-sm btn-red"   onclick="rejectUser(${u.id})">❌ رفض</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderAllUsers(){
+  const el=document.getElementById('all-list');
+  if(!users.length){el.innerHTML=`<div class="empty"><div class="empty-ic">👥</div><div>مفيش مستخدمين</div></div>`;return}
+  el.innerHTML=`<div style="overflow-x:auto"><table class="tbl">
+    <thead><tr>
+      <th>الاسم</th><th>الدور</th><th>الهاتف</th><th>الصف/المادة</th><th>الشعبة</th><th>الحالة</th><th>البطاقة</th><th>إجراء</th>
+    </tr></thead>
+    <tbody>${users.map(u=>`<tr>
+      <td style="font-weight:800">${u.name}</td>
+      <td>${u.role==='teacher'?'👩‍🏫':'👨‍🎓'}</td>
+      <td style="direction:ltr">${u.phone}</td>
+      <td>${u.role==='student'?u.grade:u.tsubj}</td>
+      <td>${u.role==='student'?u.section:'—'}</td>
+      <td><span class="bdg bdg-${u.status}">${u.status==='pending'?'⏳ معلق':u.status==='approved'?'✅ مقبول':'❌ مرفوض'}</span></td>
+      <td><img class="id-thumb" src="${u.idImg}" onclick="viewID(${u.id})" /></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+        ${u.status!=='approved'?`<button class="btn btn-sm btn-green" onclick="approveUser(${u.id})">قبول</button>`:''}
+        ${u.status!=='rejected'?`<button class="btn btn-sm btn-red"   onclick="rejectUser(${u.id})">رفض</button>`:''}
+        <button class="btn btn-sm" style="background:#fee2e2;color:#991b1b" onclick="deleteUser(${u.id})">🗑️</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function approveUser(id){
+  users=users.map(u=>u.id===id?{...u,status:'approved'}:u);
+  sv('bb4_users',users);renderRegList();renderAllUsers();
+}
+function rejectUser(id){
+  if(!confirm('هترفض الطلب؟'))return;
+  users=users.map(u=>u.id===id?{...u,status:'rejected'}:u);
+  sv('bb4_users',users);renderRegList();renderAllUsers();
+}
+function deleteUser(id){
+  if(!confirm('هتحذف المستخدم نهائياً؟'))return;
+  users=users.filter(u=>u.id!==id);
+  sv('bb4_users',users);renderRegList();renderAllUsers();
+}
+function viewID(id){
+  const u=users.find(x=>x.id===id);
+  if(!u)return;
+  document.getElementById('m-id-img').src=u.idImg;
+  om('m-id');
+}
+
+// ── Pending Summaries ──
+function renderPendingSums(){
+  const pending=[];
+  SUBJECTS.forEach(s=>{
+    (summaries[s.id]||[]).filter(x=>x.status==='pending').forEach(x=>pending.push({...x,sid:s.id,sname:s.name}));
+  });
+  document.getElementById('nb-sums').textContent=pending.length;
+  const el=document.getElementById('psums-list');
+  if(!pending.length){el.innerHTML=`<div class="empty"><div class="empty-ic">✅</div><div>مفيش تلخيصات معلقة</div></div>`;return}
+  el.innerHTML=pending.map(x=>`
+    <div class="pcard" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <div style="display:flex;align-items:flex-start;gap:12px;width:100%">
+        <div style="flex:1">
+          <div style="font-weight:800;margin-bottom:3px">${x.title} <span class="bdg bdg-pending">⏳</span></div>
+          <div style="font-size:.75rem;color:var(--txt2)">📚 ${x.sname} | ✍️ ${x.author} | 📅 ${x.date}</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button class="btn btn-sm btn-green" onclick="approveSum('${x.sid}','${x.title}')">✅ قبول</button>
+          <button class="btn btn-sm btn-red"   onclick="rejectSum('${x.sid}','${x.title}')">❌ رفض</button>
+        </div>
+      </div>
+      <div style="font-size:.82rem;color:var(--txt2);white-space:pre-wrap;max-height:70px;overflow:hidden;width:100%;background:var(--surf2);padding:10px;border-radius:8px">${x.content}</div>
+    </div>`).join('');
+}
+
+function approveSum(sid,title){
+  summaries[sid]=summaries[sid].map(x=>x.title===title&&x.status==='pending'?{...x,status:'approved'}:x);
+  sv('bb4_sums',summaries);renderPendingSums();
+}
+function rejectSum(sid,title){
+  if(!confirm('هترفض التلخيص؟'))return;
+  summaries[sid]=summaries[sid].filter(x=>!(x.title===title&&x.status==='pending'));
+  sv('bb4_sums',summaries);renderPendingSums();
+}
+
+// ── Forum Admin ──
+function renderForumAdm(){
+  const el=document.getElementById('fadm-list');
+  if(!messages.length){el.innerHTML=`<div class="empty"><div class="empty-ic">💬</div><div>مفيش رسائل</div></div>`;return}
+  el.innerHTML=messages.map((m,i)=>`
+    <div style="display:flex;align-items:center;gap:11px;padding:11px 14px;background:var(--surf);border:1.5px solid var(--bdr);border-radius:11px;margin-bottom:8px">
+      <span>${m.role==='teacher'?'👩‍🏫':'👨‍🎓'}</span>
+      <div style="flex:1">
+        <div style="font-weight:800;font-size:.82rem">${m.name} ${m.role==='teacher'?'<span class="teacher-tag">مدرس</span>':''} · ${m.time}</div>
+        <div style="font-size:.85rem;color:var(--txt2)">${esc(m.text)}</div>
+      </div>
+      <button class="btn btn-sm btn-red" onclick="admDelMsg(${i})">🗑️ حذف</button>
+    </div>`).join('');
+}
+
+function admDelMsg(i){
+  if(!confirm('هتحذف الرسالة؟'))return;
+  messages.splice(i,1);
+  sv('bb4_msgs',messages);
+  renderForumAdm();
+}
+</script>
+</body>
+</html>
